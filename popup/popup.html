@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fuzzylinks</title>
+    <link rel="stylesheet" href="../lib/fontawesome/css/fontawesome.min.css">
+    <link rel="stylesheet" href="../lib/fontawesome/css/solid.min.css">
+    <link rel="stylesheet" href="../shared/styles.css">
+    <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+    <div class="launcher">
+        <!-- Search Bar -->
+        <div class="search-bar">
+            <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
+            <input type="text" id="search-input" class="search-input" placeholder="Search links…" autocomplete="off"
+                spellcheck="false" aria-label="Search your saved links">
+            <kbd class="search-hint" aria-hidden="true">ESC to close</kbd>
+        </div>
+
+        <!-- Results -->
+        <div class="results-wrapper">
+            <ul id="results-list" class="results-list" role="listbox" aria-label="Search results"></ul>
+
+            <!-- Empty state: no links -->
+            <div id="empty-state" class="state-message" hidden>
+                <i class="fa-solid fa-link-slash state-icon" aria-hidden="true"></i>
+                <p class="state-title">No links yet</p>
+                <p class="state-text">Press <kbd>Ctrl</kbd> + <kbd>,</kbd> to open the Manager and add your first link.
+                </p>
+            </div>
+
+            <!-- Empty state: no results -->
+            <div id="no-results" class="state-message" hidden>
+                <i class="fa-solid fa-search state-icon" aria-hidden="true"></i>
+                <p class="state-title">No matches</p>
+                <p id="no-results-text" class="state-text">Try a different keyword.</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <span id="stats" class="footer-stats"></span>
+            <div class="footer-actions">
+                <a href="http://github.com/joshi-kaushal/fuzzylinks" target="_blank" rel="noopener noreferrer"
+                    class="footer-link footer-github" title="View on GitHub">
+                    <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                        <path
+                            d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
+                    </svg>
+                </a>
+                <button id="help-btn" class="footer-link" title="Keyboard Shortcuts (?)">
+                    <i class="fa-solid fa-keyboard" aria-hidden="true"></i>
+                </button>
+                <button id="manage-btn" class="footer-link" title="Manage Links (Ctrl+,)">
+                    Manage Links <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Keyboard Shortcuts Modal -->
+    <div id="help-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Keyboard Shortcuts" hidden>
+        <div class="modal" style="position:relative;">
+            <button class="modal-close" aria-label="Close shortcuts"><i class="fa-solid fa-xmark"></i></button>
+            <h2><i class="fa-solid fa-keyboard" aria-hidden="true"></i> Keyboard Shortcuts</h2>
+            <ul class="shortcut-list">
+                <li><span>Navigate results</span> <span><kbd>↑</kbd> <kbd>↓</kbd></span></li>
+                <li><span>Open selected link</span> <kbd>Enter</kbd></li>
+                <li><span>Copy URL to clipboard</span> <span><kbd>Ctrl</kbd> + <kbd>Enter</kbd></span></li>
+                <li><span>Close launcher</span> <kbd>Esc</kbd></li>
+                <li><span>Focus Manage Links</span> <kbd>Tab</kbd></li>
+                <li><span>Open Manager</span> <span><kbd>Ctrl</kbd> + <kbd>,</kbd></span></li>
+                <li><span>Show shortcuts</span> <kbd>?</kbd></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Toast container -->
+    <div id="toast-container" aria-live="polite"></div>
+
+    <!-- Scripts -->
+    <script src="../lib/fuse.min.js"></script>
+    <script src="../shared/constants.js"></script>
+    <script src="../shared/storage.js"></script>
+    <script src="popup.js"></script>
+</body>
+
+</html>

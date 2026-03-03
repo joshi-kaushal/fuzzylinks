@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fuzzylinks | Link Manager</title>
+    <link rel="stylesheet" href="../lib/fontawesome/css/fontawesome.min.css">
+    <link rel="stylesheet" href="../lib/fontawesome/css/solid.min.css">
+    <link rel="stylesheet" href="../shared/styles.css">
+    <link rel="stylesheet" href="manager.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-inner">
+            <div class="header-brand">
+                <div class="header-logo">
+                    <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+                </div>
+                <div>
+                    <h1 class="header-title">Fuzzylinks</h1>
+                    <p class="header-subtitle">Manage your project links</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <a href="http://github.com/joshi-kaushal/fuzzylinks" target="_blank" rel="noopener noreferrer"
+                    class="btn btn-ghost btn-sm header-github" title="View on GitHub">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                        <path
+                            d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" />
+                    </svg>
+                    GitHub
+                </a>
+                <button id="shortcut-help-btn" class="btn btn-ghost btn-sm" title="Keyboard Shortcuts (?)">
+                    <i class="fa-solid fa-keyboard" aria-hidden="true"></i> Shortcuts
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        <!-- Add / Edit Link Form -->
+        <section class="card form-card" aria-labelledby="form-heading">
+            <div class="card-header">
+                <h2 id="form-heading" class="card-title">
+                    <i class="fa-solid fa-plus-circle" aria-hidden="true" id="form-icon"></i>
+                    <span id="form-title-text">Add New Link</span>
+                </h2>
+                <button id="form-cancel-btn" class="btn btn-ghost btn-sm" hidden>
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i> Cancel
+                </button>
+            </div>
+
+            <form id="link-form" novalidate>
+                <div class="form-row">
+                    <div class="form-group form-col">
+                        <label for="field-project">Project</label>
+                        <input type="text" id="field-project" class="input-field" placeholder="e.g. neo-payment-tracker"
+                            list="project-datalist" required autocomplete="off">
+                        <datalist id="project-datalist"></datalist>
+                        <span class="error-text" id="error-project">Project name is required</span>
+                    </div>
+
+                    <div class="form-group form-col">
+                        <label for="field-label">Label</label>
+                        <input type="text" id="field-label" class="input-field" placeholder='e.g. Staging Pipeline'
+                            required>
+                        <span class="error-text" id="error-label">Label is required</span>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group form-col-wide">
+                        <label for="field-url">URL</label>
+                        <input type="url" id="field-url" class="input-field"
+                            placeholder="https://dev.azure.com/org/project/_build" required>
+                        <span class="error-text" id="error-url">Enter a valid URL</span>
+                    </div>
+
+                    <div class="form-group form-col-narrow">
+                        <label for="field-type">Type</label>
+                        <select id="field-type" class="input-field" required>
+                            <option value="" disabled hidden>Select type…</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group form-col">
+                        <label for="field-tags">Tags <span class="label-hint">(comma separated)</span></label>
+                        <input type="text" id="field-tags" class="input-field" placeholder="e.g. neo, staging, ci-cd">
+                    </div>
+
+                    <div class="form-group form-col">
+                        <label for="field-description">Description <span class="label-hint">(optional)</span></label>
+                        <input type="text" id="field-description" class="input-field"
+                            placeholder="Short description of this link">
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" id="submit-btn" class="btn btn-primary">
+                        <i class="fa-solid fa-plus" aria-hidden="true" id="submit-icon"></i>
+                        <span id="submit-text">Add Link</span>
+                    </button>
+                    <span class="form-hint" id="form-hint">Press <kbd>Enter</kbd> to save · <kbd>Escape</kbd> to
+                        clear</span>
+                </div>
+            </form>
+        </section>
+
+        <!-- Filter + Links Table -->
+        <section class="card table-card" aria-labelledby="table-heading">
+            <div class="card-header">
+                <h2 id="table-heading" class="card-title">
+                    <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                    <span id="table-title-text">Your Links</span>
+                    <span id="link-count-badge" class="count-badge">0</span>
+                </h2>
+                <div class="filter-bar">
+                    <i class="fa-solid fa-filter filter-icon" aria-hidden="true"></i>
+                    <input type="text" id="filter-input" class="filter-input"
+                        placeholder="Filter by project, type, or tag…" aria-label="Filter links">
+                    <kbd class="filter-hint" aria-hidden="true"><kbd>Ctrl</kbd> + <kbd>F</kbd></kbd>
+                </div>
+            </div>
+
+            <div id="table-container" class="table-container">
+                <!-- Links grouped by project rendered here -->
+            </div>
+
+            <!-- Empty table state -->
+            <div id="table-empty" class="state-message table-empty" hidden>
+                <i class="fa-solid fa-inbox state-icon" aria-hidden="true"></i>
+                <p class="state-title">No links yet</p>
+                <p class="state-text">Add your first link using the form above, or press <kbd>Alt</kbd> + <kbd>N</kbd>.
+                </p>
+            </div>
+
+            <!-- No filter results -->
+            <div id="filter-empty" class="state-message" hidden>
+                <i class="fa-solid fa-filter-circle-xmark state-icon" aria-hidden="true"></i>
+                <p class="state-title">No links match your filter</p>
+                <p class="state-text">Try a different keyword or press <kbd>Escape</kbd> to clear.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Keyboard Shortcuts Modal -->
+    <div id="help-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Keyboard Shortcuts" hidden>
+        <div class="modal" style="position:relative;">
+            <button class="modal-close" id="help-modal-close" aria-label="Close shortcuts">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h2><i class="fa-solid fa-keyboard" aria-hidden="true"></i> Keyboard Shortcuts</h2>
+            <ul class="shortcut-list">
+                <li><span>Focus add form</span> <span><kbd>Alt</kbd> + <kbd>N</kbd></span></li>
+                <li><span>Focus filter bar</span> <span><kbd>Ctrl</kbd> + <kbd>F</kbd></span></li>
+                <li><span>Save / update link</span> <kbd>Enter</kbd></li>
+                <li><span>Clear form / cancel edit</span> <kbd>Escape</kbd></li>
+                <li><span>Toggle project section</span> <span><kbd>Enter</kbd> / <kbd>Space</kbd></span></li>
+                <li><span>Show shortcuts</span> <kbd>?</kbd></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Toast container -->
+    <div id="toast-container" aria-live="polite"></div>
+
+    <!-- Scripts -->
+    <script src="../shared/constants.js"></script>
+    <script src="../shared/storage.js"></script>
+    <script src="manager.js"></script>
+</body>
+
+</html>
