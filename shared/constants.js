@@ -28,15 +28,17 @@ const LINK_TYPES = [
 /** Fuse.js search configuration */
 const FUSE_OPTIONS = {
     keys: [
-        { name: 'label', weight: 0.35 },
-        { name: 'project', weight: 0.25 },
-        { name: 'type', weight: 0.15 },
-        { name: 'tags', weight: 0.15 },
-        { name: 'description', weight: 0.10 }
+        { name: 'label', weight: 0.35 },  // what the user named it — most important
+        { name: 'project', weight: 0.20 },  // bumped down slightly to make room for url
+        { name: 'tags', weight: 0.18 },  // array — Fuse handles natively, good for filtering
+        { name: 'type', weight: 0.12 },  // e.g. "github", "doc" — useful but narrow
+        { name: 'description', weight: 0.10 },  // long text, low signal
+        { name: 'url', weight: 0.05 },  // searchable but shouldn't beat a label match
     ],
     threshold: 0.4,
     includeScore: true,
-    minMatchCharLength: 1
+    ignoreLocation: true,
+    minMatchCharLength: 2,
 };
 
 /**
